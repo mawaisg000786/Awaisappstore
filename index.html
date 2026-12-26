@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Awais App Store</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f5fb;color:#20213b;font-family:Arial,sans-serif}
+header{background:#21175f;color:white;padding:22px;text-align:center}
+header h1{margin:5px}
+nav{display:flex;justify-content:center;gap:10px;padding:15px;flex-wrap:wrap}
+button{border:0;padding:12px 18px;border-radius:9px;background:#5b45d6;color:white;font-weight:bold;cursor:pointer}
+input,textarea,select{width:100%;padding:12px;margin:7px 0;border:1px solid #ddd;border-radius:8px}
+main{max-width:1050px;margin:auto;padding:15px}
+.hero{background:linear-gradient(120deg,#29176b,#8065f5);color:white;padding:35px 20px;border-radius:18px;text-align:center}
+.hero h2{font-size:30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin-top:20px}
+.card,.panel{background:white;padding:18px;border-radius:14px;box-shadow:0 3px 15px #0001}
+.icon{font-size:45px}
+.price{color:#138454;font-weight:bold;font-size:19px}
+small{color:#777}
+.hidden{display:none}
+.panel{margin-top:20px}
+footer{text-align:center;padding:25px;color:#777}
+</style>
+</head>
+<body>
+<header>
+<h1>📱 AWAIS APP STORE</h1>
+<p>آپ کی اپنی ڈیجیٹل ایپ مارکیٹ</p>
+</header>
+
+<nav>
+<button onclick="show('store')">ہوم پیج</button>
+<button onclick="show('admin')">ایڈمن پینل</button>
+<button onclick="changeLang()">اردو / English</button>
+</nav>
+
+<main>
+<section id="store">
+<div class="hero">
+<h2>Welcome to Awais App Store</h2>
+<p>اپنی پسند کی ایپ تلاش کریں، ڈیمو دیکھیں اور خریدیں۔</p>
+<input id="search" placeholder="ایپ تلاش کریں..." oninput="render()">
+</div>
+
+<h2>تمام ایپلیکیشنز</h2>
+<div class="grid" id="apps"></div>
+</section>
+
+<section id="admin" class="hidden">
+<div class="panel">
+<h2>🔐 ایڈمن پینل</h2>
+<p>نئی ایپ اسٹور میں شامل کریں</p>
+<input id="name" placeholder="ایپ کا نام">
+<input id="icon" placeholder="ایپ کا آئیکن مثلاً 📦">
+<input id="price" type="number" placeholder="قیمت روپے میں">
+<textarea id="desc" placeholder="ایپ کی مکمل تفصیل"></textarea>
+<input id="demo" placeholder="ڈیمو لنک">
+<input id="file" placeholder="APK ڈاؤنلوڈ لنک">
+<button onclick="addApp()">ایپ اپلوڈ کریں</button>
+</div>
+</section>
+</main>
+
+<footer>© 2026 Awais App Store</footer>
+
+<script>
+let data=[
+{name:"Stock Manager",icon:"📦",price:1200,
+desc:"اسٹاک مینجمنٹ اور مکمل رپورٹنگ سسٹم",
+demo:"",file:""},
+{name:"Fashion House",icon:"👗",price:1800,
+desc:"فیشن، کپڑوں اور آن لائن آرڈرز کی ایپ",
+demo:"",file:""}
+];
+
+function show(id){
+document.getElementById("store").classList.toggle("hidden",id!=="store");
+document.getElementById("admin").classList.toggle("hidden",id!=="admin");
+}
+
+function render(){
+let q=document.getElementById("search").value.toLowerCase();
+document.getElementById("apps").innerHTML=data.filter(a=>a.name.toLowerCase().includes(q)).map((a,i)=>`
+<div class="card">
+<div class="icon">${a.icon}</div>
+<h3>${a.name}</h3>
+<p>${a.desc}</p>
+<p class="price">Rs. ${a.price}</p>
+<button onclick="details(${i})">تفصیلات / Demo</button>
+<button onclick="buy(${i})">خریدیں</button>
+</div>`).join("");
+}
+
+function addApp(){
+let n=document.getElementById("name").value;
+let p=document.getElementById("price").value;
+if(!n||p===""){alert("نام اور قیمت درج کریں");return}
+data.push({
+name:n,
+icon:document.getElementById("icon").value||"📱",
+price:Number(p),
+desc:document.getElementById("desc").value,
+demo:document.getElementById("demo").value,
+file:document.getElementById("file").value
+});
+render();
+alert("ایپ شامل ہوگئی۔ یہ فی الحال ڈیمو ڈیٹا ہے۔");
+show("store");
+}
+
+function details(i){
+let a=data[i];
+alert(a.name+"\n"+a.desc+"\nقیمت: Rs. "+a.price+
+(a.demo?"\nDemo: "+a.demo:""));
+if(a.demo)window.open(a.demo,"_blank");
+}
+
+function buy(i){
+let a=data[i];
+let method=prompt("ادائیگی منتخب کریں: Easypaisa یا JazzCash");
+if(!method)return;
+alert("خریداری کی درخواست: "+a.name+
+"\nقیمت: Rs. "+a.price+
+"\nادائیگی: "+method+
+"\nیہ ڈیمو ہے، حقیقی ادائیگی ابھی فعال نہیں۔");
+}
+
+function changeLang(){
+alert("English version اگلے مرحلے میں مکمل کی جائے گی۔");
+}
+render();
+</script>
+</body>
+</html>
